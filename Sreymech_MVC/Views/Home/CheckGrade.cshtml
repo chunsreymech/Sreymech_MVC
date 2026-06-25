@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "CheckGrade";
+}
+
+<h3>ពិន្ទុរបស់អ្នក @ViewBag.Score</h3>
+@if (ViewBag.Score >= 50)
+{
+    <p class="alert alert-success">អបអរសាទរ! អ្នកប្រឡងជាប់។</p>
+}
+else
+{
+    <p class="alert alert-danger">ចូលរួមសោកស្ដាយ! អ្នកប្រឡងធ្លាក់។</p>
+}

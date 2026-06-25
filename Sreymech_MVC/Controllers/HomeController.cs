@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Sreymech_MVC.Models;
 
@@ -18,6 +19,41 @@ public class HomeController : Controller
         ViewBag.Products = products;
         return View();
     }
+
+    public IActionResult ContactInfo()
+    {
+        ViewBag.Email = "chunsreymech92@gmail.com";
+        ViewBag.Phone = "078 643 052";
+        ViewBag.Telegram = "@chunsreymech168";
+        return View();
+    }
+
+
+    public IActionResult CheckGrade(double score = 80)
+    {
+        ViewBag.Score = score;
+        return View();
+    }
+    public IActionResult ServiceList()
+    {
+        List<string> services = new() {
+            "Receiptionist",
+            "Service",
+            "Waiters",
+            "Waitress",
+            "Dishwaher"
+        };
+        ViewBag.Services = services;
+        return View();
+    }
+
+
+    public IActionResult EmployeeDetails()
+    {
+        Emplyees emp = new(1, "Chun Sreymech", 1500m);
+        return View(emp);
+    }
+
     public IActionResult Index()
     {
         return View();
