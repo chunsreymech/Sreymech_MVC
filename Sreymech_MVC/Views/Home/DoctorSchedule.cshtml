@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "DoctorSchedule";
+}
+@model List<Sreymech_MVC.Models.Doctor>
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Doctor Schedules</h2>
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th>ID</th>
+                <th>Doctor Name</th>
+                <th>Specialty</th>
+                <th>Available Days</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var doctor in Model)
+            {
+                <tr>
+                    <td>@doctor.Id</td>
+                    <td><strong>@doctor.Name</strong></td>
+                    <td>@doctor.Specialty</td>
+                    <td>
+                        @foreach (var day in doctor.AvailableDays)
+                        {
+                            <span class="badge bg-success me-1 fs-6">@day</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

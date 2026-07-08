@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "CourseList";
+}
+<ol class="list-group list-group-numbered" style="max-width: 400px;">
+    @foreach (var course in ViewBag.Courses)
+    {
+        <li class="list-group-item ">@course</li>
+    }
+</ol>

@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "CheckAge";
+}
+
+<h3 class="text-bold">អាយុរបស់អ្នក: @ViewBag.Age</h3>
+@if (ViewBag.Age >= 18)
+{
+    <div class="alert alert-success">
+        អ្នកមានសិទ្ធចូលរួម!
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        អ្នកមិនទាន់គ្រប់អាយុចូលរួម!
+    </div>
+}

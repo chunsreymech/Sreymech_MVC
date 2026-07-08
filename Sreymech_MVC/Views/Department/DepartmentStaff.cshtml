@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "DepartmentStaff";
+}
+@model Sreymech_MVC.Models.Department
+
+<div class="container mt-4">
+    <h2>Department Details</h2>
+    <hr />
+    <p><strong>Department ID:</strong> @Model.Id</p>
+    <p><strong>Department Name:</strong> @Model.Name</p>
+
+    <h4 class="mt-4">Staff Members List</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>No</th>
+                <th>Staff Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int index = 1;
+            }
+            @foreach (var staff in Model.StaffMembers)
+            {
+                <tr>
+                    <td>@index++</td>
+                    <td>@staff</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
