@@ -1,8 +1,89 @@
-﻿@{
+﻿@* @{
     ViewData["Title"] = "Home Page";
+    Layout = "_layout1";
 }
 
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div> *@
+
+@{
+    Layout = "_layout1";
+    ViewData["Title"] = "Control Center";
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-muted fw-normal">Total Sales</h6>
+                    <h3 class="m-0 fw-bold">$24,500</h3>
+                </div>
+                <div class="bg-primary-subtle text-primary p-3 rounded">
+                    <i class="fa-solid fa-dollar-sign fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-muted fw-normal">New Clients</h6>
+                    <h3 class="m-0 fw-bold">1,240</h3>
+                </div>
+                <div class="bg-success-subtle text-success p-3 rounded">
+                    <i class="fa-solid fa-user-plus fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card border-0 shadow-sm p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-muted fw-normal">Active Orders</h6>
+                    <h3 class="m-0 fw-bold">84</h3>
+                </div>
+                <div class="bg-warning-subtle text-warning p-3 rounded">
+                    <i class="fa-solid fa-truck-fast fs-4"></i>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<div class="row">
+    <div class="col-12 col-xl-8">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="card-title mb-3">Revenue Analytics</h5>
+            <canvas id="revenueChart" width="100%" height="40"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+        type: 'line',
+        data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+        label: 'Monthly Earnings ($)',
+        data: [12000, 19000, 3000, 5000, 22000, 24500],
+        borderColor: '#3b82f6',
+        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        fill: true,
+        tension: 0.3
+        }]
+        },
+        options: {
+        responsive: true
+        }
+        });
+    </script>
+}
